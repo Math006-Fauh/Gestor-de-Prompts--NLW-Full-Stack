@@ -1,0 +1,392 @@
+:root {
+  --white: #ffffff;
+
+  --accent-600: #4863f7;
+  --accent-500: #7878d7;
+
+  --alert-600: #ff5c5c;
+  --gray-900: #0d0d0d;
+  --gray-800: #111111;
+  --gray-700: #1a1a1a;
+  --gray-200: #424242;
+  --gray-100: #737373;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gray-100);
+}
+body {
+  background-color: var(--gray-900);
+  color: var(--white);
+}
+body,
+input,
+button {
+  font-family: "Inter", sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: 62px 124px;
+  gap: 32px;
+  width: 1040px;
+  margin: 0 auto;
+}
+
+.main-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.btn {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  gap: 10px;
+  padding: 0 16px;
+  background: transparent;
+  border: 0.5px solid #424242;
+  color: #fff;
+  transition-duration: 0.3s;
+}
+
+.btn-outline:hover {
+  background: #64626280;
+  border-color: #7878d7;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+}
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  height: 44px;
+  width: 150px;
+  background: #4863f7;
+  border: 1px solid #7878d7;
+  border-radius: 6px;
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover {
+  opacity: 0.8;
+}
+.prompt-title {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.21;
+  color: #fff;
+  margin: 0;
+}
+
+.prompt-content {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 32px;
+  color: #fff;
+  width: 100%;
+}
+
+.editable-wrapper {
+  position: relative;
+}
+
+.editable-wrapper::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--gray-100);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0; /* keep placeholder behind the editable content so caret remains visible */
+}
+.editable-wrapper.is-empty::before {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+#title-wrapper.is-empty {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gray-200);
+}
+#content-wrapper.is-empty {
+  font-size: 16px;
+  color: var(--gray-200);
+  line-height: 32px;
+}
+
+/* Ensure contenteditable elements sit above the placeholder and show the caret */
+.editable-wrapper [contenteditable="true"] {
+  position: relative;
+  z-index: 1;
+  caret-color: var(--white);
+  /* ensure there's space for the caret even when empty */
+  min-height: 1.2em;
+}
+
+.editable-wrapper [contenteditable="true"]:focus {
+  outline: none;
+}
+
+.icon-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.open-toggle {
+  position: absolute;
+  top: 62px;
+  left: 62px;
+  display: none;
+}
+.sidebar {
+  background-color: var(--gray-800);
+  border-right: 0.5px solid var(--gray-700);
+  width: 400px;
+  height: 100vh;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 1;
+  transform: translateX(0);
+}
+.sidebar.is-collapsed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-40px);
+}
+.sidebar.is-collapsed ~ .open-toggle {
+  display: inline-flex;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  height: 24px;
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-700);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  transform: translateY(-50%);
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--gray-200);
+  color: var(--white);
+  font-size: 16px;
+  border-radius: 6px;
+  outline: none;
+  padding-left: 48px; /* space for icon */
+}
+.btn-full {
+  width: 100%;
+  height: 38px; /* match input height */
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+}
+
+.btn-full .icon,
+.btn-full img.icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Prompts list */
+.prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  overflow: auto;
+  max-height: calc(100vh - 260px);
+}
+
+.prompt-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--white);
+}
+
+.prompt-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.prompt-title-small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 320px;
+    padding: 24px;
+  }
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-700);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  transform: translateY(-50%);
+}
+
+.search-input {
+  background: transparent;
+  border: 1px solid var(--gray-200);
+  color: var(--white);
+  outline: none;
+  height: 44px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+.new-prompt-btn {
+  width: 100%;
+  /* match visual height of the search input wrapper: icon (18) + padding (10 top + 10 bottom) = 38px */
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px; /* same radius as search-input-wrapper */
+}
+
+/* visual divider that is part of the search container */
+/* divider moved to .search-container as border-bottom */
+
+/* Small responsive tweak */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 320px;
+    padding: 24px;
+  }
+}
+
+/* Prompts list */
+.prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  overflow: auto;
+  max-height: calc(100vh - 240px);
+}
+
+.prompt-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--white);
+}
+
+.prompt-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.prompt-title-small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* Ensure any icon inside the New Prompt button matches the search icon size */
+.new-prompt-btn .icon,
+.new-prompt-btn img.icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
